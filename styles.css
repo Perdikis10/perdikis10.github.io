@@ -79,6 +79,70 @@ body {
     radial-gradient(ellipse at 47% 47%, #f6f5f0f5 0%, #f6f5f0b3 30%, transparent 73%),
     url("volcanic-forest.webp");
 }
+html:has(.site-intro[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.site-intro[open] {
+  --intro-length: 3.5s;
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  background: #101210;
+  color: #f7f0e7;
+  animation: intro-dissolve var(--intro-length) both;
+}
+.site-intro::backdrop { background: transparent; }
+.intro-landscape {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#10121016 0%, #10121022 42%, #101210aa 100%), url("volcanic-forest.webp") 70% center / cover no-repeat;
+  animation: intro-landscape var(--intro-length) cubic-bezier(.16, .64, .29, 1) both;
+}
+.intro-signature {
+  position: relative;
+  margin-bottom: 5vh;
+  font: 600 clamp(2.65rem, 6vw, 5.4rem)/1.12 Caveat, "Segoe Print", cursive;
+  letter-spacing: -.035em;
+  text-align: center;
+  text-shadow: 0 .12em .65em #101210c9;
+  animation: intro-signature .95s .48s cubic-bezier(.2, .75, .27, 1) both;
+}
+.intro-controls {
+  position: absolute;
+  right: max(1.5rem, env(safe-area-inset-right));
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  margin: 0;
+}
+.intro-controls button {
+  min-height: 2.75rem;
+  padding: .3rem .9rem;
+  border: 1px solid #ffffff40;
+  border-radius: 999px;
+  background: #101210d9;
+  color: #f7f0e7;
+}
+.intro-controls button:hover { background: #282b27; }
+@keyframes intro-landscape {
+  0% { opacity: 0; transform: scale(1.09); filter: blur(7px); }
+  32% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@keyframes intro-signature {
+  from { opacity: 0; transform: translateY(.5rem); filter: blur(.28rem); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes intro-dissolve {
+  0%, 78% { opacity: 1; }
+  100% { opacity: 0; }
+}
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
 a, button { -webkit-tap-highlight-color: transparent; }
@@ -340,6 +404,7 @@ td:nth-child(n + 3), th:nth-child(n + 3) { text-align: right; }
   main.wrap { padding-top: 9.5rem; }
   h1 { font-size: 2.6rem; }
   .home::before { background-position: 82% top; }
+  .intro-landscape { background-position: center, 87% center; }
   main.index-page, main.detail-page { padding-top: 12rem; }
   main.index-page { gap: 4.5rem; }
 }
@@ -352,4 +417,5 @@ td:nth-child(n + 3), th:nth-child(n + 3) { text-align: right; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .project-media img { transition: none; }
+  .site-intro[open], .intro-landscape, .intro-signature { animation-duration: 1ms; animation-delay: 0s; }
 }

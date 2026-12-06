@@ -94,3 +94,36 @@ function setupCollection(collection) {
 
 document.querySelectorAll(".benchmark").forEach(setupBenchmark);
 document.querySelectorAll("[data-collection]").forEach(setupCollection);
+
+function playSiteIntro(dialog) {
+  if (!dialog.showModal || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const seenKey = "portfolio-intro-seen";
+  try {
+    if (sessionStorage.getItem(seenKey)) return;
+  } catch {
+    // The intro still works when storage is disabled.
+  }
+
+  dialog.showModal();
+  try {
+    sessionStorage.setItem(seenKey, "1");
+  } catch {
+    // Skip and automatic dismissal remain available.
+  }
+
+  const fallback = setTimeout(() => dialog.close(), 4200);
+  dialog.addEventListener("animationend", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => clearTimeout(fallback), { once: true });
+}
+
+const siteIntro = document.querySelector(".site-intro");
+if (siteIntro) {
+  if (document.hidden) {
+    document.addEventListener("visibilitychange", () => playSiteIntro(siteIntro), { once: true });
+  } else {
+    playSiteIntro(siteIntro);
+  }
+}

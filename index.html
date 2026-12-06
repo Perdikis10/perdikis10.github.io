@@ -12,10 +12,18 @@
   <link rel="icon" href="/home-mark.png" type="image/png">
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=2">
-  <script src="/site.js" defer></script>
+  <link rel="preload" href="/volcanic-forest.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <script src="/site.js?v=2" defer></script>
 </head>
 <body id="top" class="home">
+  <dialog class="site-intro" aria-label="Portfolio introduction">
+    <div class="intro-landscape" aria-hidden="true"></div>
+    <p class="intro-signature" aria-hidden="true">panagiotis perdikis</p>
+    <form class="intro-controls" method="dialog">
+      <button type="submit" autofocus>Skip intro</button>
+    </form>
+  </dialog>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="identity" href="/" aria-label="Panagiotis Perdikis, home">
