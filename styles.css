@@ -122,9 +122,15 @@ img { display: block; max-width: 100%; }
   mask-image: linear-gradient(#000 45%, transparent);
   pointer-events: none;
 }
-.identity { display: grid; place-items: center; min-block-size: 1.75rem; min-inline-size: 1.75rem; text-decoration: none; }
-.monogram { color: var(--ink); font: 650 .82rem/1 var(--mono); letter-spacing: -.05em; }
-.monogram span { color: var(--accent); }
+.identity { display: grid; place-items: center; min-block-size: 1.75rem; min-inline-size: 1.75rem; color: var(--muted); text-decoration: none; }
+.identity:hover { color: var(--ink); }
+.home-mark {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+  mask: url("/home-mark.png") center / contain no-repeat;
+}
 .site-header nav { display: flex; align-items: center; }
 .site-header nav a, .theme-switch {
   display: grid;
