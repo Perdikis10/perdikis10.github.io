@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Alysis model leaderboard and co-authored research on the behavior of code models.">
+  <meta name="theme-color" content="#161717">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research · Panagiotis Perdikis">
+  <meta property="og:description" content="The Alysis model leaderboard and co-authored research on the behavior of code models.">
+  <title>Research · Panagiotis Perdikis</title>
+  <link rel="icon" href="/mark.png" type="image/png">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="identity" href="/" aria-label="Panagiotis Perdikis, home">
+      <span class="monogram" aria-hidden="true">PP<span>.</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/projects/">Projects</a>
+      <a href="/writing/">Writing</a>
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="https://github.com/Perdikis10">GitHub</a>
+      <button class="theme-switch" type="button" aria-label="Switch to light theme" title="Switch to light theme" hidden>
+        <span class="theme-icon" aria-hidden="true">☼</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="wrap index-page research-index" id="main">
+    <h1 class="page-title"><span class="section-mark" aria-hidden="true"></span>Research</h1>
+    <section class="collection" aria-label="Research" data-collection data-mode="cards">
+      <div class="collection-tools" data-collection-tools hidden>
+        <label class="collection-search">
+          <span class="search-icon" aria-hidden="true"></span>
+          <span class="sr-only">Search research</span>
+          <input type="search" placeholder="Search research…" data-search autocomplete="off">
+        </label>
+        <div class="view-controls" role="group" aria-label="Display mode">
+          <button type="button" data-view="cards" aria-pressed="true">Cards</button>
+          <button type="button" data-view="rows" aria-pressed="false">Rows</button>
+        </div>
+      </div>
+      <ul class="entry-list" role="list">
+        <li data-item>
+          <a class="entry" href="/alysis-benchmark/">
+            <h2>Alysis Benchmark</h2>
+            <p class="entry-meta">Model evaluation</p>
+            <p class="entry-summary">A public model leaderboard that shows how a ranking depends on the benchmarks and score coverage you require.</p>
+          </a>
+        </li>
+        <li data-item>
+          <a class="entry" href="https://alysisai.com/research/catching-poisoned-code-models">
+            <h2>Catching Poisoned Code Models</h2>
+            <p class="entry-meta"><time datetime="2026-11">Nov 2026</time> · Co-authored technical report</p>
+            <p class="entry-summary">A study on screening small code models for hidden backdoors by examining the commands they generate.</p>
+          </a>
+        </li>
+      </ul>
+      <p class="empty-message" data-empty hidden role="status">No matches found.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <a href="/">Panagiotis Perdikis</a>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

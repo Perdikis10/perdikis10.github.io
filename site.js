@@ -31,30 +31,66 @@ themeSwitch.addEventListener("click", () => {
   }
 });
 
-const controls = document.querySelector(".coverage-controls");
-const coverageButtons = [...controls.querySelectorAll("button")];
-const rankings = [...document.querySelectorAll("[data-model-coverage]")];
-const coverageNote = document.querySelector(".benchmark-note");
+function setupBenchmark(benchmark) {
+  const controls = benchmark.querySelector(".coverage-controls");
+  const buttons = [...controls.querySelectorAll("button")];
+  const rankings = [...benchmark.querySelectorAll("[data-model-coverage]")];
+  const note = benchmark.querySelector(".benchmark-note");
 
-function showRanking(minimumCoverage) {
-  let rank = 0;
-  for (const row of rankings) {
-    const qualifies = Number(row.dataset.modelCoverage) >= minimumCoverage;
-    row.hidden = !qualifies || rank >= 3;
-    if (!row.hidden) {
-      rank += 1;
-      row.cells[0].textContent = rank;
+  function showRanking(minimumCoverage) {
+    let rank = 0;
+    for (const row of rankings) {
+      const qualifies = Number(row.dataset.modelCoverage) >= minimumCoverage;
+      row.hidden = !qualifies || rank >= 3;
+      if (!row.hidden) {
+        rank += 1;
+        row.cells[0].textContent = rank;
+      }
     }
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", Number(button.dataset.coverage) === minimumCoverage);
+    }
+    note.textContent = minimumCoverage === 100
+      ? "33 models have results for all five benchmarks."
+      : "52 models qualify at 65% minimum coverage.";
   }
-  for (const button of coverageButtons) {
-    button.setAttribute("aria-pressed", Number(button.dataset.coverage) === minimumCoverage);
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => showRanking(Number(button.dataset.coverage)));
   }
-  coverageNote.textContent = minimumCoverage === 100
-    ? "33 models have results for all five benchmarks."
-    : "52 models qualify at 65% minimum coverage.";
+  controls.hidden = false;
 }
 
-for (const button of coverageButtons) {
-  button.addEventListener("click", () => showRanking(Number(button.dataset.coverage)));
+function setupCollection(collection) {
+  const search = collection.querySelector("[data-search]");
+  const empty = collection.querySelector("[data-empty]");
+  const entries = Array.from(collection.querySelectorAll("[data-item]"), (element) => ({
+    element,
+    text: element.textContent.toLowerCase().replace(/\s+/g, " "),
+  }));
+  const viewButtons = [...collection.querySelectorAll("[data-view]")];
+
+  search.addEventListener("input", () => {
+    const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let anyMatches = false;
+    for (const entry of entries) {
+      const matches = terms.every((term) => entry.text.includes(term));
+      entry.element.hidden = !matches;
+      anyMatches ||= matches;
+    }
+    empty.hidden = anyMatches;
+  });
+
+  for (const button of viewButtons) {
+    button.addEventListener("click", () => {
+      collection.dataset.mode = button.dataset.view;
+      for (const option of viewButtons) {
+        option.setAttribute("aria-pressed", option === button);
+      }
+    });
+  }
+  collection.querySelector("[data-collection-tools]").hidden = false;
 }
-controls.hidden = false;
+
+document.querySelectorAll(".benchmark").forEach(setupBenchmark);
+document.querySelectorAll("[data-collection]").forEach(setupCollection);

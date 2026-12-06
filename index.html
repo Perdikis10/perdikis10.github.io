@@ -3,28 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Panagiotis Perdikis, mechanical engineering at NTUA and co-founder of Alysis AI. Explore Alysis Code, Work, Owls, and research on evaluating AI systems.">
+  <meta name="description" content="Panagiotis Perdikis, co-founder and senior engineer at Alysis AI. Projects, writing, and research on engineering AI agents.">
   <meta name="theme-color" content="#161717">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Panagiotis Perdikis · Engineering portfolio">
-  <meta property="og:description" content="Co-founder and senior engineer at Alysis AI. Building agents for software, documents, and ongoing work.">
+  <meta property="og:description" content="Panagiotis Perdikis, co-founder and senior engineer at Alysis AI. Projects, writing, and research on engineering AI agents.">
   <title>Panagiotis Perdikis · Engineering portfolio</title>
-  <link rel="icon" href="mark.png" type="image/png">
-  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="site.js" defer></script>
+  <link rel="icon" href="/mark.png" type="image/png">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
 </head>
-<body id="top">
+<body id="top" class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
-    <a class="identity" href="#top" aria-label="Panagiotis Perdikis, home">
+    <a class="identity" href="/" aria-label="Panagiotis Perdikis, home">
       <span class="monogram" aria-hidden="true">PP<span>.</span></span>
     </a>
     <nav aria-label="Main navigation">
-      <a href="#projects">Projects</a>
-      <a href="#research">Research</a>
-      <a href="#contact">Contact</a>
+      <a href="/projects/">Projects</a>
+      <a href="/writing/">Writing</a>
+      <a href="/research/">Research</a>
+      <a href="https://github.com/Perdikis10">GitHub</a>
       <button class="theme-switch" type="button" aria-label="Switch to light theme" title="Switch to light theme" hidden>
         <span class="theme-icon" aria-hidden="true">☼</span>
       </button>
@@ -36,117 +37,56 @@
       <div class="hero-copy">
         <h1 id="name">panagiotis perdikis</h1>
         <p class="greeting">Athens, Greece</p>
-        <p class="hero-lead">I build AI systems people can put to work.</p>
         <p class="intro">I’m a co-founder and senior engineer at <a href="https://alysisai.com/">Alysis AI</a>. My background is in mechanical engineering at the National Technical University of Athens.</p>
         <p class="intro">I’m interested in what it takes for an agent to finish a real job, from choosing the right tools to handing back a result you can verify.</p>
-        <div class="hero-actions">
-          <a class="primary" href="#projects">Explore my work</a>
-          <a class="text-link" href="https://x.com/0xRemakw">@0xRemakw</a>
-        </div>
+        <p class="intro">That’s what we’re building with <a href="/alysis-code/">Alysis Code</a> for software, <a href="/alysis-work/">Alysis Work</a> for documents and research, and <a href="/alysis-owls/">Alysis Owls</a> for ongoing tasks.</p>
+        <p class="intro" id="research">I also work on <a href="/alysis-benchmark/">Alysis Benchmark</a> and share engineering notes on <a href="https://x.com/0xRemakw">X</a>.</p>
       </div>
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <div class="section-heading">
-        <h2 id="projects-heading">Projects</h2>
-        <a class="text-link" href="https://alysisai.com/products">Alysis AI products</a>
+        <h2 id="projects-heading"><a href="/projects/">Projects</a></h2>
+        <a href="/projects/">See all 3</a>
       </div>
-      <div class="project-grid">
-        <article class="project project-code">
-          <a class="project-media" href="https://alysisai.com/products/alysis-code" aria-label="Explore Alysis Code">
-            <img src="alysis-code.webp" alt="Alysis Code desktop app showing a software task" width="960" height="568" loading="lazy">
-          </a>
+      <ul class="project-grid" role="list">
+      <li class="project project-code">
+        <a class="project-card" href="/alysis-code/">
+          <div class="project-media"><img src="/alysis-code.webp" alt="Alysis Code desktop app showing a software task" width="960" height="568" loading="lazy"></div>
           <div class="project-copy">
-            <p class="eyebrow">Software engineering</p>
             <h3>Alysis Code</h3>
-            <p>An agent for planning changes, editing code, and running tests across a repository. The open-source engine runs in the desktop app and CLI with your choice of model.</p>
-            <div class="project-links"><a href="https://alysiscode.com/">Get Alysis Code</a><a href="https://github.com/AlysisAi/AlysisCode">Source on GitHub</a></div>
           </div>
-        </article>
-        <article class="project project-work">
-          <a class="project-media" href="https://alysisai.com/products/alysis-work" aria-label="Explore Alysis Work">
-            <img src="alysis-work.webp" alt="Alysis Work comparing supplier quotes in a spreadsheet" width="960" height="540" loading="lazy">
-          </a>
+        </a>
+      </li>
+      <li class="project project-work">
+        <a class="project-card" href="/alysis-work/">
+          <div class="project-media"><img src="/alysis-work.webp" alt="Alysis Work comparing supplier quotes in a spreadsheet" width="960" height="540" loading="lazy"></div>
           <div class="project-copy">
-            <p class="eyebrow">Documents and research</p>
             <h3>Alysis Work</h3>
-            <p>Agents that work across files, the browser, and apps to produce documents, spreadsheets, slides, and PDFs people can review and revise.</p>
-            <div class="project-links"><a href="https://alysisai.com/products/alysis-work">See Alysis Work</a></div>
           </div>
-        </article>
-        <article class="project project-owls">
-          <a class="project-media" href="https://alysisai.com/products/alysis-owls" aria-label="Explore Alysis Owls">
-            <img src="alysis-owls.webp" alt="Alysis Owls showing an agent’s routines, apps, and memory" width="960" height="602" loading="lazy">
-          </a>
+        </a>
+      </li>
+      <li class="project project-owls">
+        <a class="project-card" href="/alysis-owls/">
+          <div class="project-media"><img src="/alysis-owls.webp" alt="Alysis Owls showing an agent’s routines, apps, and memory" width="960" height="602" loading="lazy"></div>
           <div class="project-copy">
-            <p class="eyebrow">Persistent agents</p>
             <h3>Alysis Owls</h3>
-            <p>Agents with memory, routines, and their own computer. They can take on ongoing jobs and run on your machine or in the cloud.</p>
-            <div class="project-links"><a href="https://alysisai.com/products/alysis-owls">Meet the Owls</a></div>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section research" id="research" aria-labelledby="research-heading">
-      <div class="section-heading">
-        <h2 id="research-heading">Research &amp; evaluation</h2>
-      </div>
-      <div class="research-grid">
-        <article class="benchmark">
-          <div class="benchmark-header">
-            <p class="eyebrow">Model evaluation</p>
-            <h3>Alysis Benchmark</h3>
-            <p>Our leaderboard brings together published results from Epoch AI and Vals AI. See how the ranking changes when every test needs a reported score.</p>
-          </div>
-          <div class="benchmark-table">
-            <div class="table-toolbar">
-              <span class="eyebrow">4 Dec 2026 snapshot</span>
-              <div class="coverage-controls" role="group" aria-label="Minimum benchmark coverage" hidden>
-                <button type="button" data-coverage="65" aria-pressed="true">65% min.</button>
-                <button type="button" data-coverage="100" aria-pressed="false">100% only</button>
-              </div>
-            </div>
-            <table aria-label="Top three models in the Alysis Benchmark general ranking snapshot">
-              <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Coverage</th><th scope="col">Score</th></tr></thead>
-              <tbody>
-                <tr data-model-coverage="80"><td>1</td><th scope="row">Claude Fable 5.2</th><td>80%</td><td>93.78</td></tr>
-                <tr data-model-coverage="100"><td>2</td><th scope="row">GPT-6.2 Astra</th><td>100%</td><td>90.57</td></tr>
-                <tr data-model-coverage="100"><td>3</td><th scope="row">Gemini 4 Neon</th><td>100%</td><td>88.28</td></tr>
-                <tr data-model-coverage="100" hidden><td>4</td><th scope="row">GPT-6 Astra</th><td>100%</td><td>87.73</td></tr>
-              </tbody>
-            </table>
-            <p class="benchmark-note" aria-live="polite">52 models qualify at 65% minimum coverage.</p>
-          </div>
-          <a class="text-link" href="https://alysisai.com/benchmark">Open the live benchmark</a>
-        </article>
-        <article class="report">
-          <p class="eyebrow">Technical report · Nov 2026</p>
-          <h3>Catching Poisoned Code Models</h3>
-          <p>I co-authored a study on screening small code models for hidden backdoors by examining the commands they generate.</p>
-          <a class="text-link" href="https://alysisai.com/research/catching-poisoned-code-models">Read the report</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact" aria-labelledby="contact-heading">
-      <div class="contact-intro">
-        <img src="panagiotis.webp" alt="Panagiotis Perdikis" width="72" height="72" loading="lazy">
-        <div>
-          <h2 id="contact-heading">Let’s talk.</h2>
-          <p>I’m always up for a conversation about agent engineering, model evaluation, and what you’re building.</p>
-        </div>
-      </div>
-      <div class="contact-links">
-        <a class="primary" href="https://x.com/0xRemakw">Find me on X</a>
-        <a class="text-link" href="https://www.linkedin.com/in/perdikisp_/">LinkedIn</a>
-      </div>
+        </a>
+      </li>
+      </ul>
     </section>
   </main>
 
-  <footer class="site-footer wrap">
-    <span>Panagiotis Perdikis</span>
-    <a href="#top">Back to top</a>
+  <footer class="site-footer wrap home-footer" id="contact">
+    <div class="footer-identity">
+      <img src="/panagiotis.webp" alt="" width="32" height="32" loading="lazy">
+      <span>Panagiotis Perdikis</span>
+    </div>
+    <div class="contact-links">
+      <a href="https://x.com/0xRemakw">X</a>
+      <a href="https://www.linkedin.com/in/perdikisp_/">LinkedIn</a>
+    </div>
   </footer>
 </body>
 </html>
