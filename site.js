@@ -98,7 +98,7 @@ document.querySelectorAll("[data-collection]").forEach(setupCollection);
 function playSiteIntro(dialog) {
   if (!dialog.showModal || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const seenKey = "portfolio-intro-seen";
+  const seenKey = "portfolio-intro-seen-v2";
   try {
     if (sessionStorage.getItem(seenKey)) return;
   } catch {
@@ -106,17 +106,36 @@ function playSiteIntro(dialog) {
   }
 
   dialog.showModal();
+  const signature = dialog.querySelector(".intro-signature");
+  const heading = document.getElementById("name");
+
+  function alignTitle() {
+    if (!dialog.open) return;
+    const frame = dialog.getBoundingClientRect();
+    const target = heading.getBoundingClientRect();
+    const scale = parseFloat(getComputedStyle(heading).fontSize) / parseFloat(getComputedStyle(signature).fontSize);
+    signature.style.setProperty("--intro-title-x", `${target.left - frame.left - signature.offsetLeft}px`);
+    signature.style.setProperty("--intro-title-y", `${target.top - frame.top - signature.offsetTop}px`);
+    signature.style.setProperty("--intro-title-scale", scale);
+  }
+
+  alignTitle();
+  document.fonts?.ready.then(alignTitle);
+  window.addEventListener("resize", alignTitle);
   try {
     sessionStorage.setItem(seenKey, "1");
   } catch {
     // Skip and automatic dismissal remain available.
   }
 
-  const fallback = setTimeout(() => dialog.close(), 4200);
+  const fallback = setTimeout(() => dialog.close(), 5300);
   dialog.addEventListener("animationend", (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog && event.animationName === "intro-dissolve") dialog.close();
   });
-  dialog.addEventListener("close", () => clearTimeout(fallback), { once: true });
+  dialog.addEventListener("close", () => {
+    clearTimeout(fallback);
+    window.removeEventListener("resize", alignTitle);
+  }, { once: true });
 }
 
 const siteIntro = document.querySelector(".site-intro");
