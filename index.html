@@ -1,93 +1,140 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Panagiotis Perdikis, co-founder and senior engineer at Alysis AI. Projects, writing, and research on engineering AI agents.">
-  <meta name="theme-color" content="#161717">
+  <title>Panagiotis Perdikis</title>
+  <meta name="description" content="Panagiotis Perdikis, co-founder and senior engineer at Alysis AI in Athens. Projects, research and writing.">
+  <meta name="theme-color" content="#0b0d0e">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Panagiotis Perdikis · Engineering portfolio">
-  <meta property="og:description" content="Panagiotis Perdikis, co-founder and senior engineer at Alysis AI. Projects, writing, and research on engineering AI agents.">
-  <title>Panagiotis Perdikis · Engineering portfolio</title>
+  <meta property="og:title" content="Panagiotis Perdikis">
+  <meta property="og:description" content="Panagiotis Perdikis, co-founder and senior engineer at Alysis AI in Athens. Projects, research and writing.">
+  <meta property="og:image" content="https://perdikis10.github.io/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>if (window.WebGL2RenderingContext) document.documentElement.classList.add("scenic")</script>
   <link rel="icon" href="/home-mark.png" type="image/png">
-  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/volcanic-forest.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="/styles.css?v=5">
-  <script src="/site.js?v=4" defer></script>
+  <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=6">
+  <script type="module" src="/main.js?v=6"></script>
 </head>
-<body id="top" class="home">
+<body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="identity" href="/" aria-label="Panagiotis Perdikis, home">
-      <img class="home-mark" src="/home-mark.png" width="24" height="24" alt="">
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="/projects/">Projects</a>
-      <a href="/writing/">Writing</a>
-      <a href="/research/">Research</a>
+  <img class="poster" src="/valley-dusk.png" alt="" fetchpriority="high">
+  <canvas class="valley" aria-hidden="true"></canvas>
+  <div class="ruler"></div>
+  <header class="top">
+    <a class="home" href="/" aria-label="Panagiotis Perdikis, home"><img src="/home-mark.png" width="24" height="24" alt=""></a>
+    <nav aria-label="Main" data-pool="bar">
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#writing">Writing</a>
       <a href="https://github.com/Perdikis10">GitHub</a>
-      <button class="theme-switch" type="button" aria-label="Switch to light theme" title="Switch to light theme" hidden>
-        <span class="theme-icon" aria-hidden="true">☼</span>
-      </button>
     </nav>
   </header>
 
-  <main class="wrap" id="main">
-    <section class="hero" aria-labelledby="name">
-      <div class="hero-copy">
-        <h1 id="name">Panagiotis Perdikis</h1>
-        <p class="greeting">Hi, glad you’re here.</p>
-        <p class="intro">I’m based in Athens, where I’m a co-founder and senior engineer at <a href="https://alysisai.com/">Alysis AI</a>. I like building AI agents that can see a job through and give you a result you can check.</p>
-        <p class="intro">I studied mechanical engineering at the National Technical University of Athens (NTUA). Before that, home was a small village near Sparta, Greece, where I lived until I was 18. I’ve loved maths since I was four and got into competitive gaming in my teens. If something interested me, I’d put in the hours.</p>
-        <p class="intro"><a href="/alysis-code/">Alysis Code</a> is our open-source coding agent. <a href="/alysis-work/">Alysis Work</a> handles tasks across your browser, apps, and files. <a href="/alysis-owls/">Alysis Owls</a> are AI teammates you can give recurring jobs to.</p>
-        <p class="intro" id="research">I also work on <a href="/alysis-benchmark/">Alysis Benchmark</a> and share engineering notes on <a href="https://x.com/0xRemakw">X</a>.</p>
+  <button class="volcano" type="button" aria-label="Make the volcano erupt" hidden></button>
+  <div class="reticle" aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="stop opening" data-shot="dusk" aria-labelledby="name">
+      <div class="stage low">
+        <div class="words" data-pool>
+          <h1 id="name">Panagiotis Perdikis</h1>
+          <p>Co-founder and senior engineer at <a href="https://alysisai.com/">Alysis AI</a>, in Athens.</p>
+          <p class="aside">Scroll to walk into the valley. The volcano is clickable.</p>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="projects-heading">
-      <div class="section-heading">
-        <h2 id="projects-heading"><a href="/projects/">Projects</a></h2>
-        <a href="/projects/">See all 3</a>
+    <section class="stop" data-shot="village" aria-labelledby="hello">
+      <div class="stage">
+        <div class="words" data-pool>
+          <h2 id="hello">Hi, glad you’re here</h2>
+          <p>Home was a small village near Sparta, Greece, where I lived until I was 18. I’ve loved maths since I was four and got into competitive gaming in my teens. If something interested me, I’d put in the hours.</p>
+          <p>Now I’m based in Athens, in my final year of mechanical engineering at the National Technical University of Athens (NTUA).</p>
+        </div>
       </div>
-      <ul class="project-grid" role="list">
-      <li class="project project-code">
-        <a class="project-card" href="/alysis-code/">
-          <div class="project-media"><img src="/alysis-code.webp" alt="Alysis Code desktop app showing a software task" width="960" height="568" loading="lazy"></div>
-          <div class="project-copy">
-            <h3>Alysis Code</h3>
-          </div>
-        </a>
-      </li>
-      <li class="project project-work">
-        <a class="project-card" href="/alysis-work/">
-          <div class="project-media"><img src="/alysis-work.webp" alt="Alysis Work comparing supplier quotes in a spreadsheet" width="960" height="540" loading="lazy"></div>
-          <div class="project-copy">
-            <h3>Alysis Work</h3>
-          </div>
-        </a>
-      </li>
-      <li class="project project-owls">
-        <a class="project-card" href="/alysis-owls/">
-          <div class="project-media"><img src="/alysis-owls.webp" alt="Alysis Owls showing an agent’s routines, apps, and memory" width="960" height="602" loading="lazy"></div>
-          <div class="project-copy">
-            <h3>Alysis Owls</h3>
-          </div>
-        </a>
-      </li>
-      </ul>
+    </section>
+
+    <section class="stop" id="projects" data-shot="valley" aria-labelledby="alysis">
+      <div class="stage">
+        <div class="words" data-pool>
+          <h2 id="alysis">What I’m building</h2>
+          <p>Alysis is an AI app for Mac, Windows, Linux, iOS and Android. You can chat with it, give it a codebase or a spreadsheet to work on, or set up agents that run on their own computers. You choose the model.</p>
+          <p>Its three parts are playing down there.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop" data-shot="code" aria-labelledby="code">
+      <div class="stage">
+        <a class="film" data-film="0" href="/alysis-code/"><img src="/alysis-code.webp" alt="Alysis Code desktop app showing a software task" width="960" height="568"></a>
+        <div class="words" data-pool>
+          <h2 id="code">Alysis Code</h2>
+          <p>Reads your repo, edits the files and runs the tests. You review the diff before you ship. The engine is open source and also runs in the terminal.</p>
+          <p class="go"><a href="/alysis-code/">More about Code</a><a href="https://alysiscode.com/">alysiscode.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop" data-shot="work" aria-labelledby="work">
+      <div class="stage right">
+        <a class="film" data-film="1" href="/alysis-work/"><img src="/alysis-work.webp" alt="Alysis Work comparing supplier quotes in a spreadsheet" width="960" height="540"></a>
+        <div class="words" data-pool>
+          <h2 id="work">Alysis Work</h2>
+          <p>For everything else on your computer. It researches in the browser, works across your apps and files, and gives you back a document, spreadsheet or slide deck you can open and check.</p>
+          <p class="go"><a href="/alysis-work/">More about Work</a><a href="https://alysisai.com/products/alysis-work">See Work on alysisai.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop" data-shot="owls" aria-labelledby="owls">
+      <div class="stage">
+        <a class="film" data-film="2" href="/alysis-owls/"><img src="/alysis-owls.webp" alt="Alysis Owls showing an agent’s routines, apps, and memory" width="960" height="602"></a>
+        <div class="words" data-pool>
+          <h2 id="owls">Alysis Owls</h2>
+          <p>Long-running agents. Each one has its own computer and memory, and can run on a schedule on your machine or in the cloud.</p>
+          <p class="go"><a href="/alysis-owls/">More about Owls</a><a href="https://alysisai.com/products/alysis-owls">See Owls on alysisai.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop" id="research" data-shot="sky" aria-labelledby="research-title">
+      <div class="stage">
+        <div class="words" data-pool>
+          <h2 id="research-title">Research</h2>
+          <p>One star up there is the wrong colour. Finding a poisoned code model is a similar job.</p>
+          <ul class="items">
+            <li><a href="https://alysisai.com/research/catching-poisoned-code-models">Catching Poisoned Code Models</a><p>A study on screening small code models for hidden backdoors by examining the commands they generate.</p></li>
+            <li><a href="https://github.com/AlysisAi/alysis-litmus">Alysis Litmus</a><p>The scanner that goes with the report.</p></li>
+            <li><a href="/alysis-benchmark/">Alysis Benchmark</a><p>A public model leaderboard that shows how a ranking depends on the benchmarks and score coverage you require.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop" id="writing" data-shot="cloud" aria-labelledby="writing-title">
+      <div class="stage">
+        <div class="words" data-pool>
+          <h2 id="writing-title">Writing</h2>
+          <ul class="items">
+            <li><a href="https://x.com/0xRemakw/status/2127468633215369576">Building Alysis Owls</a><p>A launch note on the agent harness behind Owls and why you can pick the model it runs.</p></li>
+            <li><a href="https://www.linkedin.com/posts/perdikisp_alysis-code-v0135-is-live-the-agent-activity-7502784467821019136-eNDY">Built-in skills in Alysis Code</a><p>A release note on letting the agent choose a built-in skill for tasks such as reviewing a pull request.</p></li>
+            <li><a href="https://www.linkedin.com/posts/perdikisp_sylliptor-is-coming-to-vs-code-the-past-activity-7486915125677977600-JVHL">Bringing Alysis Code to VS Code</a><p>A development update on getting the open-source coding agent running end to end inside the editor.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop short pale" id="contact" data-shot="dawn" aria-labelledby="contact-title">
+      <div class="stage low">
+        <div class="words" data-pool="pale">
+          <h2 id="contact-title">Say hello</h2>
+          <p class="go"><a href="https://x.com/0xRemakw">X</a><a href="https://www.linkedin.com/in/perdikisp_/">LinkedIn</a><a href="https://github.com/Perdikis10">GitHub</a><a href="#main">Back to dusk</a></p>
+        </div>
+      </div>
     </section>
   </main>
-
-  <footer class="site-footer wrap home-footer" id="contact">
-    <div class="footer-identity">
-      <img src="/x-profile.webp" alt="" width="32" height="32" loading="lazy">
-      <span>Panagiotis Perdikis</span>
-    </div>
-    <div class="contact-links">
-      <a href="https://x.com/0xRemakw">X</a>
-      <a href="https://www.linkedin.com/in/perdikisp_/">LinkedIn</a>
-    </div>
-  </footer>
 </body>
 </html>
