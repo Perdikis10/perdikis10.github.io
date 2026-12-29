@@ -51,9 +51,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top > * { pointer-events: auto; }
 .top a { color: var(--ink); text-decoration: none; }
 .top a:hover, .top [aria-current] { color: var(--ember); }
-.top .home { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -10px; }
-.top .home img { filter: brightness(1.8); }
-.day .top .home img { filter: brightness(.25); }
+.top .home { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink); }
 .top nav { display: flex; gap: clamp(.9rem, 2.4vw, 2rem); }
 .top nav a { padding: .55rem 0; }
 
